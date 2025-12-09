@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test:launches": "cypress run --spec 'cypress/e2e/launches/**/*'"
+    "cy:open": "cypress open --config-file cypress/configs/cypress.local.config.js",
+    "test:local": "node cypress/scripts/run-tests.js local",
+    "test:local:spec": "node cypress/scripts/run-tests.js local",
+    "test:grid": "node cypress/scripts/run-tests.js grid",
+    "test:grid:chrome": "node cypress/scripts/run-tests.js grid chrome",
+    "test:grid:firefox": "node cypress/scripts/run-tests.js grid firefox",
+    "test:grid:edge": "node cypress/scripts/run-tests.js grid edge",
+    "test:all": "npm run test:local && npm run test:grid"
   },
   "author": "",
   "license": "ISC",
